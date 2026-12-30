@@ -760,8 +760,4 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-const port = Number(process.env.PORT || 5000);
-
-app.listen(port, () => {
-  console.log(`Firebase + Express API listening on ${port}`);
-});
+export default app;
