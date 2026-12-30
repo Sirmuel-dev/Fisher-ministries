@@ -1,0 +1,24 @@
+THE FISHER MINISTRIES — FIREBASE + EXPRESS EDITION
+
+This is a new full-stack project. Keep your old folder as a backup and open this extracted folder in VS Code.
+
+1. Create a Firebase project at https://console.firebase.google.com/
+2. Enable Authentication > Email/Password.
+3. Create a Cloud Firestore database.
+4. In Project settings > General, register a Web App and copy its config values into client/.env (copy client/.env.example first).
+5. In Project settings > Service accounts, generate a private key. Keep it private. Copy the project ID, client email and private key into server/.env (copy server/.env.example first). Do not share or commit this file.
+6. Open two VS Code terminals.
+
+Terminal 1:
+cd server
+npm install
+npm run dev
+
+Terminal 2:
+cd client
+npm install
+npm run dev
+
+7. Open http://localhost:5173 and create the first administrator.
+
+IMPORTANT: This edition uses Firebase Authentication + Cloud Firestore through Express and Firebase Admin SDK. It does not use PostgreSQL. Do not copy the old PostgreSQL .env or schema.sql into this project.
