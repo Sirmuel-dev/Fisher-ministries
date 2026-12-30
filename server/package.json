@@ -1,1 +1,23 @@
-{"name":"fisher-ministries-api","version":"1.0.0","type":"module","scripts":{"dev":"nodemon src/index.js","start":"node src/index.js"},"dependencies":{"cors":"^2.8.5","dotenv":"^16.4.5","express":"^4.19.2","firebase":"^13.5.1","firebase-admin":"^13.10.0"},"devDependencies":{"nodemon":"^3.1.4"}}
+
+{
+  "name": "fisher-ministries-api",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^13.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
