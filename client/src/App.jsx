@@ -42,7 +42,9 @@ const api = async (path, options = {}) => {
     ? await firebaseAuth.currentUser.getIdToken()
     : null;
 
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(
+  `${import.meta.env.VITE_API_URL}/api${path}`,
+  {
     ...options,
     headers: {
       'Content-Type': 'application/json',
