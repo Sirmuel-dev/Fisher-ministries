@@ -1,3 +1,4 @@
+
 import 'dotenv/config';
 
 import {
@@ -6,19 +7,21 @@ import {
   cert
 } from 'firebase-admin/app';
 
-import {
-  getAuth
-} from 'firebase-admin/auth';
+import { getAuth } from 'firebase-admin/auth';
 
 import {
   getFirestore,
   FieldValue
 } from 'firebase-admin/firestore';
 
-// Firebase Admin configuration
+// Firebase Admin environment variables
 const projectId = process.env.FIREBASE_PROJECT_ID;
 const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
-const privateKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n');
+
+const privateKey = process.env.FIREBASE_PRIVATE_KEY
+  ?.replace(/^["']|["']$/g, '')
+  .replace(/\\n/g, '\n')
+  .trim();
 
 if (!projectId || !clientEmail || !privateKey) {
   throw new Error(
@@ -26,7 +29,7 @@ if (!projectId || !clientEmail || !privateKey) {
   );
 }
 
-// Initialise Firebase Admin only once
+// Initialise Firebase Admin
 const firebaseApp = getApps().length
   ? getApps()[0]
   : initializeApp({
